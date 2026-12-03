@@ -1,0 +1,11 @@
+region_id,region_name,state,zone
+1,"Delhi NCR",Delhi,North
+2,"Mumbai Metro",Maharashtra,West
+3,Bengaluru,Karnataka,South
+4,Chennai,"Tamil Nadu",South
+5,Hyderabad,Telangana,South
+6,Kolkata,"West Bengal",East
+7,Pune,Maharashtra,West
+8,Ahmedabad,Gujarat,West
+9,Lucknow,"Uttar Pradesh",North
+10,Jaipur,Rajasthan,North

@@ -1,0 +1,55 @@
+﻿{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}Business Analytics Portal{% endblock %}</title>
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body>
+
+    <nav class="navbar">
+
+        <a href="{% url 'dashboard_home' %}" class="brand">
+            Business Analytics
+        </a>
+
+        <div class="nav-links">
+            <a href="{% url 'dashboard_home' %}">Dashboard</a>
+            <a href="{% url 'analytics_overview' %}">Analytics</a>
+
+            {% if user.is_authenticated %}
+                <span class="nav-user">
+                    Signed in as {{ user.username }}
+                </span>
+
+
+                <form method="post" action="{% url 'logout' %}" class="logout-form">
+                    {% csrf_token %}
+                    <button type="submit" class="nav-logout">
+                        Sign Out
+                    </button>
+                </form>
+            {% endif %}
+        </div>
+
+    </nav>
+
+    <main class="container">
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    <footer class="footer">
+        Business Analytics & Customer Intelligence Platform
+    </footer>
+
+{% block extra_scripts %}{% endblock %}
+ </body>
+</html>

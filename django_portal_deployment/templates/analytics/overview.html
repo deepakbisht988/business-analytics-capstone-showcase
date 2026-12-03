@@ -1,0 +1,69 @@
+
+{% extends "base.html" %}
+
+{% block title %}Analytics | Business Analytics{% endblock %}
+
+{% block content %}
+
+<section class="analytics-header">
+    <h1>Business Analytics</h1>
+    <p>
+        Explore detailed business performance across sales,
+        customers, products, regions, profitability, and operations.
+    </p>
+</section>
+
+<section class="analytics-navigation-grid">
+
+    <a href="{% url 'sales_analysis' %}" class="analytics-link-card">
+        <div class="analytics-card-icon">↗</div>
+        <h2>Sales Analysis</h2>
+        <p>Explore monthly sales, profit trends, and regional sales.</p>
+        <span>Explore Sales →</span>
+    </a>
+
+    <a href="{% url 'customer_analysis' %}" class="analytics-link-card">
+        <div class="analytics-card-icon">♙</div>
+        <h2>Customer Analytics</h2>
+        <p>Understand customer segments and top customer contributions.</p>
+        <span>Explore Customers →</span>
+    </a>
+
+    <a href="{% url 'product_analysis' %}" class="analytics-link-card">
+        <div class="analytics-card-icon">▣</div>
+        <h2>Product Analysis</h2>
+        <p>Compare category sales, product performance, and profit.</p>
+        <span>Explore Products →</span>
+    </a>
+
+    <a href="{% url 'regional_employee_analysis' %}" class="analytics-link-card">
+        <div class="analytics-card-icon">⌖</div>
+        <h2>Regional and Employee Performance</h2>
+        <p>Review regional results and employee contributions.</p>
+        <span>Explore Performance →</span>
+    </a>
+
+    <a href="{% url 'profitability_analysis' %}" class="analytics-link-card">
+        <div class="analytics-card-icon">%</div>
+        <h2>Profitability Analysis</h2>
+        <p>Understand margins, discount bands, and category profitability.</p>
+        <span>Explore Profitability →</span>
+    </a>
+
+    <a href="{% url 'operations_analysis' %}" class="analytics-link-card">
+        <div class="analytics-card-icon">◷</div>
+        <h2>Order and Payment Analysis</h2>
+        <p>Monitor order statuses, payment performance, and methods.</p>
+        <span>Explore Operations →</span>
+    </a>
+
+    <a href="{% url 'ai_insights' %}" class="analytics-link-card">
+        <div class="analytics-card-icon">✧</div>
+        <h2>AI-Powered Business Insights</h2>
+        <p>Explore verified business insights, ask questions in natural language, and generate AI explanations.</p>
+        <span>Explore AI Insights →</span>
+    </a>
+
+</section>
+
+{% endblock %}

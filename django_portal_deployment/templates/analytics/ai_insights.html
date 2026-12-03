@@ -1,0 +1,198 @@
+
+{% extends "base.html" %}
+
+{% block title %}AI Business Insights | Business Analytics{% endblock %}
+
+{% block content %}
+
+<section class="analytics-header">
+    <h1>AI-Powered Business Insights</h1>
+    <p>
+        Explore verified business performance, ask questions about
+        your business data, and generate explanations using your
+        locally running AI model.
+    </p>
+</section>
+
+<section class="ai-insights-container">
+
+    <!-- Verified Business Metrics -->
+    <div class="ai-section">
+        <h2>Verified Business Metrics</h2>
+        <p class="ai-section-description">
+            These figures are calculated by Python using your existing
+            business analytics data. They are the source of truth.
+        </p>
+
+        <div class="ai-metrics-grid">
+            {% for label, value in metric_items %}
+                <div class="ai-metric-card">
+                    <span class="ai-metric-label">
+                        {{ label }}
+                    </span>
+                    <strong class="ai-metric-value">
+                        {{ value }}
+                    </strong>
+                </div>
+            {% endfor %}
+        </div>
+
+        <p class="ai-generated-time">
+            Generated: {{ brief.generated_at_utc }}
+        </p>
+    </div>
+
+    <!-- Business Observations -->
+    <div class="ai-section">
+        <h2>Business Observations</h2>
+
+        <ul class="ai-observation-list">
+            {% for observation in brief.observations %}
+                <li>{{ observation }}</li>
+            {% empty %}
+                <li>No observations are currently available.</li>
+            {% endfor %}
+        </ul>
+    </div>
+
+    <!-- Recommendations -->
+    <div class="ai-section">
+        <h2>Business Recommendations</h2>
+
+        <ul class="ai-recommendation-list">
+            {% for recommendation in brief.recommendations %}
+                <li>{{ recommendation }}</li>
+            {% empty %}
+                <li>No recommendations are currently available.</li>
+            {% endfor %}
+        </ul>
+    </div>
+
+    <!-- Natural Language Business Q&A -->
+    <div class="ai-section">
+        <h2>Ask a Business Question</h2>
+
+        <p class="ai-section-description">
+            Ask questions about sales, profit, orders, customers,
+            units sold, and payment performance.
+        </p>
+
+        <form method="POST" class="ai-question-form">
+            {% csrf_token %}
+
+            <label for="question">
+                Enter your business question
+            </label>
+
+            <textarea
+                id="question"
+                name="question"
+                rows="3"
+                maxlength="500"
+                placeholder="Example: What is our total profit?"
+                required
+            >{{ question }}</textarea>
+
+            <button
+                type="submit"
+                name="action"
+                value="ask"
+                class="ai-action-button"
+            >
+                Ask Question
+            </button>
+        </form>
+
+        {% if qa_result %}
+            <div class="ai-answer-card">
+                <h3>Answer</h3>
+
+                <p>{{ qa_result.answer }}</p>
+
+                {% if qa_result.source %}
+                    <small>Source: {{ qa_result.source }}</small>
+                {% endif %}
+
+                {% if qa_result.supported_topics %}
+                    <h4>Supported Topics</h4>
+                    <ul>
+                        {% for topic in qa_result.supported_topics %}
+                            <li>{{ topic }}</li>
+                        {% endfor %}
+                    </ul>
+                {% endif %}
+            </div>
+        {% endif %}
+    </div>
+
+    <!-- Local AI Explanation -->
+    <div class="ai-section">
+        <h2>AI-Generated Business Explanation</h2>
+
+        <p class="ai-section-description">
+            Generate a natural-language explanation using your
+            locally installed Ollama model. This is optional.
+        </p>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <button
+                type="submit"
+                name="action"
+                value="generate_ai"
+                class="ai-action-button"
+            >
+                Generate AI Explanation
+            </button>
+        </form>
+
+        {% if ai_error %}
+            <div class="ai-error-message">
+                <strong>AI explanation unavailable.</strong>
+                <p>{{ ai_error }}</p>
+                <p>
+                    Your verified Python business metrics remain available.
+                    Check that Ollama is running and the configured model
+                    is installed.
+                </p>
+            </div>
+        {% endif %}
+
+        {% if ai_explanation %}
+            <div class="ai-explanation-card">
+                <h3>AI Explanation</h3>
+
+                <p>{{ ai_explanation }}</p>
+
+                <small>
+                    This explanation is generated by a local AI model.
+                    It may contain inaccuracies. Use the verified
+                    Python metrics above as the source of truth.
+                </small>
+            </div>
+        {% endif %}
+    </div>
+
+    <!-- Limitations -->
+    <div class="ai-section">
+        <h2>Data Limitations</h2>
+
+        <ul class="ai-observation-list">
+            {% for limitation in brief.limitations %}
+                <li>{{ limitation }}</li>
+            {% empty %}
+                <li>No additional limitations are listed.</li>
+            {% endfor %}
+        </ul>
+    </div>
+
+    <div class="ai-back-link">
+        <a href="{% url 'analytics_overview' %}">
+            ← Back to Business Analytics
+        </a>
+    </div>
+
+</section>
+
+{% endblock %}

@@ -1,0 +1,410 @@
+
+{% extends "base.html" %}
+{% load humanize %}
+
+{% block title %}Business Intelligence Dashboard{% endblock %}
+
+{% block content %}
+
+<section class="dashboard-header">
+    <div>
+        <h1>Business Intelligence Dashboard</h1>
+        <p>
+            Monitor business performance, sales, profitability,
+            customers, and payments.
+        </p>
+    </div>
+
+    <div class="dashboard-status">
+        <span class="status-dot"></span>
+        Live MySQL Data
+    </div>
+</section>
+
+
+<!-- KPI CARDS -->
+
+<section class="kpi-grid">
+
+    <div class="kpi-card">
+        <div class="kpi-label">Net Sales</div>
+        <div class="kpi-value">
+            ₹{{ metrics.net_sales|floatformat:2|intcomma }}
+        </div>
+        <div class="kpi-description">
+            Sales after discounts
+        </div>
+    </div>
+
+    <div class="kpi-card">
+        <div class="kpi-label">Total Profit</div>
+        <div class="kpi-value">
+            ₹{{ metrics.profit|floatformat:2|intcomma }}
+        </div>
+        <div class="kpi-description">
+            Net sales minus cost
+        </div>
+    </div>
+
+    <div class="kpi-card">
+        <div class="kpi-label">Profit Margin</div>
+        <div class="kpi-value">
+            {{ metrics.profit_margin|floatformat:2 }}%
+        </div>
+        <div class="kpi-description">
+            Profit as a percentage of net sales
+        </div>
+    </div>
+
+    <div class="kpi-card">
+        <div class="kpi-label">Total Orders</div>
+        <div class="kpi-value">
+            {{ metrics.total_orders|intcomma }}
+        </div>
+        <div class="kpi-description">
+            Recorded orders
+        </div>
+    </div>
+
+    <div class="kpi-card">
+        <div class="kpi-label">Purchasing Customers</div>
+        <div class="kpi-value">
+            {{ metrics.purchasing_customers|intcomma }}
+        </div>
+        <div class="kpi-description">
+            Distinct customers with orders
+        </div>
+    </div>
+
+    <div class="kpi-card">
+        <div class="kpi-label">Average Order Value</div>
+        <div class="kpi-value">
+            ₹{{ metrics.average_order_value|floatformat:2|intcomma }}
+        </div>
+        <div class="kpi-description">
+            Net sales divided by orders
+        </div>
+    </div>
+
+</section>
+
+
+<!-- ADDITIONAL BUSINESS METRICS -->
+
+<section class="secondary-kpi-grid">
+
+    <div class="secondary-kpi">
+        <span>Total Gross Sales</span>
+        <strong>
+            ₹{{ metrics.gross_sales|floatformat:2|intcomma }}
+        </strong>
+    </div>
+
+    <div class="secondary-kpi">
+        <span>Total Discounts</span>
+        <strong>
+            ₹{{ metrics.total_discounts|floatformat:2|intcomma }}
+        </strong>
+    </div>
+
+    <div class="secondary-kpi">
+        <span>Total Cost</span>
+        <strong>
+            ₹{{ metrics.total_cost|floatformat:2|intcomma }}
+        </strong>
+    </div>
+
+    <div class="secondary-kpi">
+        <span>Units Sold</span>
+        <strong>{{ metrics.units_sold|intcomma }}</strong>
+    </div>
+
+    <div class="secondary-kpi">
+        <span>Order Line Items</span>
+        <strong>{{ metrics.line_items|intcomma }}</strong>
+    </div>
+
+    <div class="secondary-kpi">
+        <span>Payment Success Rate</span>
+        <strong>
+            {{ metrics.payment_success_rate|floatformat:2 }}%
+        </strong>
+    </div>
+
+</section>
+
+
+<!-- CHARTS -->
+
+<section class="chart-grid">
+
+    <div class="chart-card chart-wide">
+        <h2>Monthly Sales and Profit</h2>
+        <p class="chart-subtitle">
+            Net sales and profit by order month
+        </p>
+        <div class="chart-container">
+            <canvas id="monthlyChart"></canvas>
+        </div>
+    </div>
+
+    <div class="chart-card">
+        <h2>Sales by Product Category</h2>
+        <p class="chart-subtitle">
+            Net sales contribution by category
+        </p>
+        <div class="chart-container">
+            <canvas id="categoryChart"></canvas>
+        </div>
+    </div>
+
+    <div class="chart-card">
+        <h2>Order Status Distribution</h2>
+        <p class="chart-subtitle">
+            Distribution of recorded orders
+        </p>
+        <div class="chart-container chart-small">
+            <canvas id="orderStatusChart"></canvas>
+        </div>
+    </div>
+
+    <div class="chart-card">
+        <h2>Payment Status Distribution</h2>
+        <p class="chart-subtitle">
+            Distribution of recorded payments
+        </p>
+        <div class="chart-container chart-small">
+            <canvas id="paymentStatusChart"></canvas>
+        </div>
+    </div>
+
+</section>
+
+
+<!-- PAYMENT RECONCILIATION -->
+
+<section class="reconciliation-card">
+    <h2>Payment Reconciliation</h2>
+
+    <div class="reconciliation-grid">
+        <div>
+            <span>Net Sales</span>
+            <strong>
+                ₹{{ metrics.net_sales|floatformat:2|intcomma }}
+            </strong>
+        </div>
+
+        <div>
+            <span>Total Payments</span>
+            <strong>
+                ₹{{ metrics.total_payment_amount|floatformat:2|intcomma }}
+            </strong>
+        </div>
+
+        <div>
+            <span>Payment Variance</span>
+            <strong>
+                ₹{{ metrics.payment_variance|floatformat:2|intcomma }}
+            </strong>
+        </div>
+    </div>
+
+    <p>
+        Payment variance is calculated as total payments minus net sales.
+        A negative value indicates that recorded payments are lower
+        than net sales.
+    </p>
+</section>
+
+
+<!-- PASS DATA SAFELY TO JAVASCRIPT -->
+
+{{ chart_data.monthly|json_script:"monthly-chart-data" }}
+{{ chart_data.categories|json_script:"category-chart-data" }}
+{{ chart_data.order_status|json_script:"order-status-data" }}
+{{ chart_data.payment_status|json_script:"payment-status-data" }}
+
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const monthly = JSON.parse(
+        document.getElementById("monthly-chart-data").textContent
+    );
+
+    const categories = JSON.parse(
+        document.getElementById("category-chart-data").textContent
+    );
+
+    const orderStatus = JSON.parse(
+        document.getElementById("order-status-data").textContent
+    );
+
+    const paymentStatus = JSON.parse(
+        document.getElementById("payment-status-data").textContent
+    );
+
+    const moneyFormatter = new Intl.NumberFormat("en-IN", {
+        style: "currency",
+        currency: "INR",
+        maximumFractionDigits: 0
+    });
+
+    // Monthly sales and profit chart.
+    new Chart(document.getElementById("monthlyChart"), {
+        type: "line",
+
+        data: {
+            labels: monthly.labels,
+
+            datasets: [
+                {
+                    label: "Net Sales",
+                    data: monthly.sales,
+                    borderColor: "#2563eb",
+                    backgroundColor: "rgba(37, 99, 235, 0.10)",
+                    fill: true,
+                    tension: 0.3
+                },
+                {
+                    label: "Profit",
+                    data: monthly.profit,
+                    borderColor: "#16a34a",
+                    backgroundColor: "rgba(22, 163, 74, 0.08)",
+                    fill: false,
+                    tension: 0.3
+                }
+            ]
+        },
+
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+
+            interaction: {
+                intersect: false,
+                mode: "index"
+            },
+
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    ticks: {
+                        callback: value => moneyFormatter.format(value)
+                    }
+                }
+            },
+
+            plugins: {
+                tooltip: {
+                    callbacks: {
+                        label: context =>
+                            context.dataset.label + ": " +
+                            moneyFormatter.format(context.parsed.y)
+                    }
+                }
+            }
+        }
+    });
+
+
+    // Product category sales chart.
+    new Chart(document.getElementById("categoryChart"), {
+        type: "bar",
+
+        data: {
+            labels: categories.labels,
+
+            datasets: [{
+                label: "Net Sales",
+                data: categories.sales,
+                backgroundColor: "#3b82f6",
+                borderRadius: 5
+            }]
+        },
+
+        options: {
+            indexAxis: "y",
+            responsive: true,
+            maintainAspectRatio: false,
+
+            scales: {
+                x: {
+                    beginAtZero: true,
+                    ticks: {
+                        callback: value => moneyFormatter.format(value)
+                    }
+                }
+            },
+
+            plugins: {
+                legend: {
+                    display: false
+                },
+                tooltip: {
+                    callbacks: {
+                        label: context =>
+                            moneyFormatter.format(context.parsed.x)
+                    }
+                }
+            }
+        }
+    });
+
+
+    // Order status chart.
+    new Chart(document.getElementById("orderStatusChart"), {
+        type: "doughnut",
+
+        data: {
+            labels: orderStatus.labels,
+
+            datasets: [{
+                data: orderStatus.values,
+                backgroundColor: [
+                    "#2563eb",
+                    "#16a34a",
+                    "#f59e0b",
+                    "#dc2626",
+                    "#8b5cf6"
+                ]
+            }]
+        },
+
+        options: {
+            responsive: true,
+            maintainAspectRatio: false
+        }
+    });
+
+
+    // Payment status chart.
+    new Chart(document.getElementById("paymentStatusChart"), {
+        type: "doughnut",
+
+        data: {
+            labels: paymentStatus.labels,
+
+            datasets: [{
+                data: paymentStatus.values,
+                backgroundColor: [
+                    "#16a34a",
+                    "#dc2626",
+                    "#f59e0b",
+                    "#64748b"
+                ]
+            }]
+        },
+
+        options: {
+            responsive: true,
+            maintainAspectRatio: false
+        }
+    });
+
+});
+</script>
+
+{% endblock %}

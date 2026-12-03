@@ -1,0 +1,129 @@
+
+{% extends "base.html" %}
+{% load humanize %}
+
+{% block title %}{{ page_title }} | Business Analytics{% endblock %}
+
+{% block content %}
+
+<section class="analytics-detail-header">
+
+    <div>
+        <h1>{{ page_title }}</h1>
+        <p>{{ page_description }}</p>
+    </div>
+
+    <a href="{% url 'analytics_overview' %}" class="back-link">
+        ← All Analytics
+    </a>
+
+</section>
+
+
+<!-- SUMMARY CARDS -->
+
+<section class="analytics-summary-grid">
+
+    {% for item in summary %}
+
+    <div class="analytics-summary-card">
+        <span>{{ item.label }}</span>
+        <strong>{{ item.value }}</strong>
+    </div>
+
+    {% endfor %}
+
+</section>
+
+
+<!-- CHARTS -->
+
+<section class="analytics-chart-grid">
+
+    {% for chart in charts %}
+
+    <div class="analytics-chart-card">
+
+        <h2>{{ chart.title }}</h2>
+
+        <div class="analytics-chart-container">
+            <canvas id="{{ chart.id }}"></canvas>
+        </div>
+
+    </div>
+
+    {% endfor %}
+
+</section>
+
+
+<!-- ANALYTICAL TABLES -->
+
+<section class="analytics-tables-section">
+
+    {% for table in tables %}
+
+    <div class="analytics-table-card">
+
+        <h2>{{ table.title }}</h2>
+
+        <div class="analytics-table-scroll">
+
+            <table class="analytics-table">
+
+                <thead>
+                    <tr>
+                        {% for heading in table.headers %}
+                        <th>{{ heading }}</th>
+                        {% endfor %}
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for row in table.rows %}
+
+                    <tr>
+                        {% for cell in row %}
+                        <td>{{ cell }}</td>
+                        {% endfor %}
+                    </tr>
+
+                    {% empty %}
+
+                    <tr>
+                        <td colspan="{{ table.headers|length }}">
+                            No records available.
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+    {% endfor %}
+
+</section>
+
+
+<!-- SEND CHART DATA SAFELY TO JAVASCRIPT -->
+
+{{ charts|json_script:"analytics-chart-data" }}
+
+{% endblock %}
+
+
+{% block extra_scripts %}
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+{% load static %}
+<script src="{% static 'js/analytics.js' %}" defer></script>
+
+{% endblock %}

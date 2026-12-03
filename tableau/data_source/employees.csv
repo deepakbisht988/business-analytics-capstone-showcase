@@ -1,0 +1,101 @@
+employee_id,employee_name,department,designation,region_id,joining_date,salary
+1,"Tara Agrawal",Operations,"Operations Executive",1,2018-07-08,53236.29
+2,"Upasna Dara",Management,"Business Manager",8,2020-05-09,143996.62
+3,"Harini Kibe","Customer Support","Support Manager",5,2018-04-28,85030.96
+4,"Gaurika Chandran",Sales,"Sales Manager",3,2025-04-20,105071.55
+5,"Gabriel Balasubramanian",Operations,"Operations Executive",8,2023-06-02,32940.43
+6,"Noah Ravi",Management,"Business Manager",10,2021-06-02,67369.81
+7,"Darpan Rege",Operations,"Operations Manager",7,2024-10-29,124084.02
+8,"Nisha Bahl",Management,"Regional Manager",3,2024-10-14,75930.65
+9,"Qushi Patel",Operations,"Operations Manager",10,2019-03-20,140356.14
+10,"Tanveer Patel","Customer Support","Support Executive",1,2016-07-18,118630.04
+11,"Dev Rout",Sales,"Sales Manager",9,2018-05-18,27055.48
+12,"Neha Wagle","Customer Support","Senior Support Executive",9,2025-03-04,81053.04
+13,"Ikbal Agarwal",Operations,"Operations Manager",9,2019-07-02,31052.34
+14,"Ranbir Sodhi",Sales,"Senior Sales Executive",4,2015-06-20,74528.33
+15,"Ansh Sekhon",Operations,"Operations Manager",1,2019-02-28,30502.10
+16,"Yatan Sura",Sales,"Sales Manager",7,2017-12-25,129677.46
+17,"Yauvani Saha",Sales,"Sales Executive",4,2021-07-30,30475.22
+18,"Umang Gala",Sales,"Sales Executive",1,2024-01-13,117597.49
+19,"Wishi Banerjee",Sales,"Sales Executive",6,2016-07-08,27913.19
+20,"Anjali Thaman","Customer Support","Senior Support Executive",3,2022-09-21,50003.87
+21,"Mohammed Saran",Management,"Regional Manager",10,2020-03-29,112014.23
+22,"Daksha Zachariah","Customer Support","Support Executive",2,2021-06-11,106158.41
+23,"Nimrat Goda",Operations,"Operations Manager",1,2015-07-22,102910.12
+24,"Idika Bhargava",Management,"Business Manager",3,2024-09-05,145876.01
+25,"Bhavini Luthra","Customer Support","Senior Support Executive",5,2022-06-02,65210.09
+26,"Megha Nadig","Customer Support","Support Manager",10,2025-09-03,42132.77
+27,"Kiaan Sane","Customer Support","Senior Support Executive",9,2025-10-17,100621.86
+28,"Megha Patel","Customer Support","Senior Support Executive",4,2020-10-05,36320.37
+29,"Gaurav Uppal",Sales,"Sales Manager",9,2016-05-09,114795.78
+30,"Yadavi Chauhan",Management,"Regional Manager",6,2020-12-08,51420.17
+31,"Anika Tara","Customer Support","Senior Support Executive",7,2025-12-29,75768.05
+32,"Inaya Aggarwal",Operations,"Operations Manager",3,2016-05-20,86665.43
+33,"Rishi Mohanty",Management,"Business Manager",6,2022-11-04,75925.15
+34,"Kevin Dixit",Sales,"Sales Executive",7,2016-02-25,126357.51
+35,"Quincy Sarkar",Operations,"Operations Manager",9,2019-09-29,28810.42
+36,"Mekhala Kara",Sales,"Senior Sales Executive",8,2024-09-07,105043.37
+37,"Tarak Dass",Management,"Regional Manager",1,2016-06-20,49592.54
+38,"Aadhya Pai",Sales,"Senior Sales Executive",9,2019-02-04,28396.64
+39,"Kamya Savant","Customer Support","Support Executive",1,2015-10-05,80152.38
+40,"Wyatt Anne",Sales,"Senior Sales Executive",8,2024-01-27,36736.18
+41,"Triya Kuruvilla",Management,"Business Manager",6,2020-11-26,80004.71
+42,"Lakshmi Karan",Sales,"Senior Sales Executive",3,2017-01-04,56957.51
+43,"Gabriel Sant",Sales,"Sales Executive",4,2021-08-16,65799.66
+44,"Manan Dixit",Management,"Regional Manager",1,2022-12-16,71922.02
+45,"Udyati Ratta","Customer Support","Support Manager",6,2017-05-25,37134.23
+46,"Jhalak Das","Customer Support","Support Manager",8,2021-07-18,31801.78
+47,"Hema Iyengar",Management,"Business Manager",10,2025-06-20,116917.46
+48,"Aryan Bhatia",Management,"Regional Manager",5,2024-07-03,114813.11
+49,"Shaurya Ratta",Operations,"Operations Manager",6,2019-05-10,135646.84
+50,"Sathvik Hari",Operations,"Operations Executive",6,2023-01-01,100909.15
+51,"Waida Saraf","Customer Support","Support Manager",9,2020-02-28,74498.51
+52,"Teerth Kuruvilla",Sales,"Senior Sales Executive",8,2015-07-21,121499.59
+53,"Mason Walia",Operations,"Operations Manager",8,2023-12-27,116379.57
+54,"Mugdha Dutta","Customer Support","Support Executive",1,2024-01-14,105298.63
+55,"Udyati Dey",Operations,"Operations Executive",1,2021-10-07,69985.09
+56,"Widisha Goda",Management,"Business Manager",4,2017-02-15,131288.61
+57,"Geetika Johal",Operations,"Operations Manager",4,2023-10-26,110326.54
+58,"Balendra Kaul",Operations,"Operations Manager",5,2017-11-27,29989.77
+59,"Urishilla Bera",Operations,"Operations Manager",4,2023-07-23,45483.20
+60,"Devika Dhar",Management,"Regional Manager",7,2021-12-03,132433.28
+61,"Zayan Bandi",Operations,"Operations Manager",3,2019-12-05,84174.72
+62,"Sanaya Apte",Operations,"Operations Executive",4,2023-01-31,91864.69
+63,"Rudra Halder","Customer Support","Support Manager",3,2015-07-11,42082.59
+64,"Ronith Dasgupta",Operations,"Operations Executive",10,2016-01-20,56420.27
+65,"Avni Peri",Sales,"Sales Executive",7,2021-12-01,48612.36
+66,"Fitan Datta",Operations,"Operations Manager",5,2016-07-20,51552.23
+67,"Vidhi Arora","Customer Support","Senior Support Executive",2,2021-10-12,98873.70
+68,"Ucchal Kanda",Operations,"Operations Executive",8,2018-09-19,127484.79
+69,"Harrison Viswanathan",Sales,"Senior Sales Executive",5,2022-09-27,67762.06
+70,"Ishaan Sood",Management,"Business Manager",8,2018-08-18,79552.19
+71,"Lekha Zachariah",Sales,"Sales Executive",9,2025-10-04,52642.15
+72,"Libni Merchant",Sales,"Sales Executive",7,2023-11-05,60543.25
+73,"Ishanvi Mohanty",Operations,"Operations Executive",3,2017-01-24,121682.10
+74,"Maanas Char",Management,"Business Manager",3,2020-07-11,81175.04
+75,"Vrishti Zacharia",Management,"Business Manager",4,2025-07-14,34429.03
+76,"Ubika Dugar",Sales,"Senior Sales Executive",7,2025-05-31,62342.22
+77,"Bimala Balan",Management,"Business Manager",8,2015-01-15,50916.92
+78,"Samuel Dhillon","Customer Support","Support Executive",4,2019-03-31,124696.31
+79,"Rudra Sangha","Customer Support","Support Manager",6,2016-11-25,102988.12
+80,"Samarth Lall","Customer Support","Support Executive",5,2015-12-14,115990.77
+81,"Tanay Barad",Sales,"Sales Manager",8,2023-11-15,113507.43
+82,"Tanmayi Sidhu",Sales,"Sales Executive",8,2018-01-11,27312.83
+83,"Siddharth Buch",Management,"Regional Manager",6,2020-09-04,45875.56
+84,"Arin Khanna",Management,"Regional Manager",3,2019-03-01,96146.83
+85,"Girindra Uppal",Sales,"Senior Sales Executive",3,2015-02-26,130346.20
+86,"Osha Pai",Operations,"Operations Manager",4,2024-01-10,88544.58
+87,"Faris Balan","Customer Support","Support Manager",7,2024-11-25,144399.94
+88,"Garima Apte","Customer Support","Senior Support Executive",2,2018-03-04,96709.57
+89,"Rajata Saraf","Customer Support","Senior Support Executive",10,2020-06-12,105711.11
+90,"Balhaar Rau",Operations,"Operations Executive",9,2025-05-18,52198.67
+91,"Udant Mishra",Management,"Regional Manager",10,2023-11-09,34673.35
+92,"Omisha Sinha",Management,"Business Manager",10,2023-04-20,102527.61
+93,"Chameli Wali","Customer Support","Senior Support Executive",1,2024-09-20,60261.96
+94,"Yatin Dhar",Operations,"Operations Executive",7,2023-09-10,134049.16
+95,"Gaurav Acharya","Customer Support","Support Executive",3,2016-06-23,118162.70
+96,"Gaurika Goyal","Customer Support","Senior Support Executive",2,2016-06-19,37605.54
+97,"Manan Singh",Sales,"Sales Manager",2,2018-09-11,101989.73
+98,"Om Dua","Customer Support","Support Executive",5,2015-03-08,25510.47
+99,"Eshana Pandey",Sales,"Sales Executive",8,2019-11-25,117664.06
+100,"Wyatt Sathe",Operations,"Operations Executive",4,2024-02-27,98947.30
