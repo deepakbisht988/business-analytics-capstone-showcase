@@ -4,6 +4,14 @@
 
 An end-to-end Data Analytics capstone project demonstrating the complete business analytics workflow, from data exploration and statistical analysis to business intelligence dashboards and AI-assisted insights.
 
+## 🌐 Live Project Demo
+
+**Live Django Portal:** https://business-analytics-capstone-showcase.onrender.com/
+
+**Django Admin:** https://business-analytics-capstone-showcase.onrender.com/admin/
+
+*Login credentials are private and are not shared publicly.*
+
 ## Project Modules
 
 | Module | Description |
