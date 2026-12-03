@@ -178,27 +178,37 @@ def build_business_insight_brief():
     }
 
 
+
 def generate_ai_insight_explanation():
     """
-    Ask the local LLM to explain the Python-generated insight brief.
+    Generate an AI explanation of the Python-verified business insight brief.
 
-    Returns both the original verified brief and the AI explanation.
+    If Ollama is unavailable (for example, on Render), return the verified
+    brief with a graceful fallback instead of interrupting the dashboard.
     """
 
     import json
 
-    from analytics.services.ai_insights import (
-        MODEL_OPTIONS,
-        OLLAMA_MODEL,
-        _post_to_ollama,
-        check_ollama_connection,
-    )
-
-    check_ollama_connection()
-
     brief = build_business_insight_brief()
 
-    system_prompt = """
+    fallback_explanation = (
+        "AI-generated explanations are currently unavailable. "
+        "The business insights and financial metrics shown here were "
+        "calculated and verified by the Python analytics services. "
+        "Please refer to the verified business insight brief."
+    )
+
+    try:
+        from analytics.services.ai_insights import (
+            MODEL_OPTIONS,
+            OLLAMA_MODEL,
+            _post_to_ollama,
+            check_ollama_connection,
+        )
+
+        check_ollama_connection()
+
+        system_prompt = """
 You are a concise business intelligence report writer.
 
 You will receive a verified business insight brief prepared by Python.
@@ -224,48 +234,52 @@ Return a short professional business explanation with:
 Return only the final explanation.
 """
 
-    user_prompt = (
-        "Explain this verified business insight brief. "
-        "Do not add facts or calculations.\n\n"
-        "VERIFIED BRIEF:\n"
-        f"{json.dumps(brief, ensure_ascii=False, indent=2)}"
-    )
-
-    options = {
-        **MODEL_OPTIONS,
-        "num_predict": 384,
-        "temperature": 0.0,
-    }
-
-    payload = {
-        "model": OLLAMA_MODEL,
-        "messages": [
-            {
-                "role": "system",
-                "content": system_prompt,
-            },
-            {
-                "role": "user",
-                "content": user_prompt,
-            },
-        ],
-        "stream": False,
-        "think": False,
-        "options": options,
-    }
-
-    result = _post_to_ollama(payload)
-
-    answer = (
-        result.get("message", {}).get("content", "")
-    )
-
-    if not isinstance(answer, str) or not answer.strip():
-        raise RuntimeError(
-            "The local LLM returned an empty insight explanation."
+        user_prompt = (
+            "Explain this verified business insight brief. "
+            "Do not add facts or calculations.\n\n"
+            "VERIFIED BRIEF:\n"
+            f"{json.dumps(brief, ensure_ascii=False, indent=2)}"
         )
 
-    return {
-        "verified_brief": brief,
-        "ai_explanation": answer.strip(),
-    }
+        options = {
+            **MODEL_OPTIONS,
+            "num_predict": 384,
+            "temperature": 0.0,
+        }
+
+        payload = {
+            "model": OLLAMA_MODEL,
+            "messages": [
+                {
+                    "role": "system",
+                    "content": system_prompt,
+                },
+                {
+                    "role": "user",
+                    "content": user_prompt,
+                },
+            ],
+            "stream": False,
+            "think": False,
+            "options": options,
+        }
+
+        result = _post_to_ollama(payload)
+
+        answer = result.get("message", {}).get("content", "")
+
+        if not isinstance(answer, str) or not answer.strip():
+            raise RuntimeError(
+                "The local LLM returned an empty insight explanation."
+            )
+
+        return {
+            "verified_brief": brief,
+            "ai_explanation": answer.strip(),
+        }
+
+    except Exception:
+        return {
+            "verified_brief": brief,
+            "ai_explanation": fallback_explanation,
+        }
