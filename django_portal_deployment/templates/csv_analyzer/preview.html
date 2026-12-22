@@ -1,0 +1,518 @@
+
+{% extends "base.html" %}
+
+{% block title %}CSV Preview{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <h1>Dataset Preview</h1>
+    <p>{{ filename }}</p>
+</section>
+
+<section class="dashboard-card">
+    <h2>Upload Summary</h2>
+
+    <p><strong>Total rows:</strong> {{ total_rows }}</p>
+    <p><strong>Total columns:</strong> {{ total_columns }}</p>
+    <p><strong>Detected encoding:</strong> {{ encoding }}</p>
+</section>
+
+<section class="dashboard-card">
+    <h2>Download Your Results</h2>
+
+    <p>
+        Download your cleaned dataset or a report
+        containing the analysis results.
+    </p>
+
+    <p>
+        <a href="{% url 'csv_analyzer:download_cleaned_csv' %}">
+            Download Cleaned CSV
+        </a>
+    </p>
+
+    <p>
+        <a href="{% url 'csv_analyzer:download_analysis_report' %}">
+            Download Analysis Report
+        </a>
+    </p>
+</section>
+
+<section class="dashboard-card">
+    <h2>Automatic Data Profile</h2>
+
+    <p>
+        <strong>Total records:</strong> {{ total_rows }}
+    </p>
+
+    <p>
+        <strong>Total columns:</strong> {{ total_columns }}
+    </p>
+
+    <p>
+        <strong>Missing cells:</strong> {{ missing_cells }}
+    </p>
+
+    <p>
+        <strong>Missing data:</strong> {{ missing_percentage }}%
+    </p>
+
+    <p>
+        <strong>Duplicate rows:</strong> {{ duplicate_rows }}
+    </p>
+
+    <p>
+        <strong>Complete rows:</strong> {{ complete_rows }}
+    </p>
+</section>
+
+<section class="dashboard-card">
+    <h2>Column-Level Analysis</h2>
+
+    <div style="overflow-x: auto;">
+        <table>
+            <thead>
+                <tr>
+                    <th>Column</th>
+                    <th>Detected Type</th>
+                    <th>Missing</th>
+                    <th>Missing %</th>
+                    <th>Unique Values</th>
+                    <th>Minimum</th>
+                    <th>Maximum</th>
+                    <th>Mean</th>
+                    <th>Median</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for item in column_profiles %}
+                    <tr>
+                        <td>{{ item.name }}</td>
+                        <td>{{ item.data_type }}</td>
+                        <td>{{ item.missing_count }}</td>
+                        <td>{{ item.missing_percentage }}%</td>
+                        <td>{{ item.unique_count }}</td>
+                        <td>{{ item.minimum|default_if_none:"N/A" }}</td>
+                        <td>{{ item.maximum|default_if_none:"N/A" }}</td>
+                        <td>{{ item.mean|default_if_none:"N/A" }}</td>
+                        <td>{{ item.median|default_if_none:"N/A" }}</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+
+
+<section class="dashboard-card">
+    <h2>Choose Cleaning Options</h2>
+
+    <p>
+        Select the cleaning actions you want applied to your
+        downloaded CSV. Your original uploaded file remains unchanged.
+    </p>
+
+    <form
+        method="post"
+        action="{% url 'csv_analyzer:update_cleaning_options' %}"
+    >
+        {% csrf_token %}
+
+        <p>
+            <label>
+                <input
+                    type="checkbox"
+                    name="trim_whitespace"
+                    {% if trim_whitespace %}checked{% endif %}
+                >
+                Trim leading and trailing whitespace
+            </label>
+        </p>
+
+        <p>
+            <label>
+                <input
+                    type="checkbox"
+                    name="remove_duplicates"
+                    {% if remove_duplicates %}checked{% endif %}
+                >
+                Remove exact duplicate rows
+            </label>
+        </p>
+
+        <button type="submit">Apply Cleaning Options</button>
+    </form>
+
+    <p>
+        Missing values and possible outliers are only reported.
+        They are not automatically changed or removed.
+    </p>
+</section>
+
+
+<section class="dashboard-card">
+    <h2>Automatic Data Cleaning Report</h2>
+
+    <p>
+        <strong>Original rows:</strong> {{ total_rows }}
+    </p>
+
+    <p>
+        <strong>Rows after safe cleaning:</strong> {{ cleaned_rows }}
+    </p>
+
+    <p>
+        <strong>Whitespace values cleaned:</strong> {{ trimmed_cells }}
+    </p>
+
+    <p>
+        <strong>Duplicate rows removed:</strong> {{ removed_duplicates }}
+    </p>
+
+    <p>
+        The original uploaded CSV remains unchanged.
+        Missing values and possible outliers are reported
+        for review and are not automatically modified.
+    </p>
+
+    <h3>Cleaning actions and recommendations</h3>
+
+    {% for item in cleaning_report %}
+        <div style="padding: 10px 0; border-bottom: 1px solid #ddd;">
+            <strong>{{ item.title }}</strong>
+            <p>{{ item.details }}</p>
+            <small>Status: {{ item.status }}</small>
+        </div>
+    {% endfor %}
+</section>
+
+
+<section class="dashboard-card">
+    <h2>Exploratory Data Analysis</h2>
+
+    <h3>1. Numeric Descriptive Statistics</h3>
+
+    {% if numeric_analysis %}
+        <div style="overflow-x: auto;">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Column</th>
+                        <th>Count</th>
+                        <th>Mean</th>
+                        <th>Median</th>
+                        <th>Standard Deviation</th>
+                        <th>Minimum</th>
+                        <th>Maximum</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for item in numeric_analysis %}
+                        <tr>
+                            <td>{{ item.name }}</td>
+                            <td>{{ item.count }}</td>
+                            <td>{{ item.mean }}</td>
+                            <td>{{ item.median }}</td>
+                            <td>{{ item.std|default_if_none:"N/A" }}</td>
+                            <td>{{ item.minimum }}</td>
+                            <td>{{ item.maximum }}</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <p>No suitable numeric columns were found.</p>
+    {% endif %}
+
+    <p>
+        Identifier-like columns are excluded from these
+        analytical statistics.
+    </p>
+</section>
+
+
+<section class="dashboard-card">
+    <h3>2. Categorical Frequency Analysis</h3>
+
+    {% if categorical_analysis %}
+        {% for item in categorical_analysis %}
+            <h4>{{ item.name }}</h4>
+
+            <p>
+                <strong>Unique values:</strong>
+                {{ item.unique_count }}
+            </p>
+
+            {% if item.top_values %}
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Value</th>
+                            <th>Frequency</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for value in item.top_values %}
+                            <tr>
+                                <td>{{ value.value }}</td>
+                                <td>{{ value.count }}</td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            {% else %}
+                <p>No non-missing values found.</p>
+            {% endif %}
+        {% endfor %}
+    {% else %}
+        <p>No categorical columns were found.</p>
+    {% endif %}
+</section>
+
+
+<section class="dashboard-card">
+    <h3>3. Numeric Correlation Analysis</h3>
+
+    <p>
+        Pearson correlation measures the strength and direction
+        of a linear relationship between two numeric columns.
+        It does not prove causation.
+    </p>
+
+    {% if correlation_pairs %}
+        <div style="overflow-x: auto;">
+            <table>
+                <thead>
+                    <tr>
+                        <th>First Column</th>
+                        <th>Second Column</th>
+                        <th>Correlation</th>
+                        <th>Direction</th>
+                        <th>Strength</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for item in correlation_pairs %}
+                        <tr>
+                            <td>{{ item.first_column }}</td>
+                            <td>{{ item.second_column }}</td>
+                            <td>{{ item.correlation }}</td>
+                            <td>{{ item.direction }}</td>
+                            <td>{{ item.strength }}</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <p>
+            At least two suitable numeric columns with
+            valid variation are required for correlation analysis.
+        </p>
+    {% endif %}
+</section>
+
+
+<section class="dashboard-card">
+    <h2>Automatic Data Visualizations</h2>
+
+    <p>
+        Charts are selected automatically based on
+        the detected dataset columns.
+    </p>
+
+    <h3>Numeric Distributions</h3>
+
+    {% if chart_data.numeric_histograms %}
+        {% for chart in chart_data.numeric_histograms %}
+            <div style="margin-bottom: 30px;">
+                <h4>{{ chart.name }} Distribution</h4>
+
+                <div style="position: relative; height: 300px;">
+                    <canvas id="numeric-chart-{{ forloop.counter }}"></canvas>
+                </div>
+            </div>
+        {% endfor %}
+    {% else %}
+        <p>No suitable numeric columns for distribution charts.</p>
+    {% endif %}
+
+    <h3>Categorical Frequencies</h3>
+
+    {% if chart_data.categorical_charts %}
+        {% for chart in chart_data.categorical_charts %}
+            <div style="margin-bottom: 30px;">
+                <h4>{{ chart.name }} Frequency</h4>
+
+                <div style="position: relative; height: 300px;">
+                    <canvas id="category-chart-{{ forloop.counter }}"></canvas>
+                </div>
+            </div>
+        {% endfor %}
+    {% else %}
+        <p>No categorical columns available for frequency charts.</p>
+    {% endif %}
+</section>
+
+{{ chart_data|json_script:"csv-chart-data" }}
+
+
+<section class="dashboard-card">
+    <h2>Column Names</h2>
+
+    <ul>
+        {% for column in columns %}
+            <li>{{ column }}</li>
+        {% endfor %}
+    </ul>
+</section>
+
+<section class="dashboard-card">
+    <h2>First 10 Rows</h2>
+
+    <div style="overflow-x: auto;">
+        <table>
+            <thead>
+                <tr>
+                    {% for column in columns %}
+                        <th>{{ column }}</th>
+                    {% endfor %}
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for row in preview_rows %}
+                    <tr>
+                        {% for value in row %}
+                            <td>{{ value }}</td>
+                        {% endfor %}
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<p>
+    <a href="{% url 'csv_analyzer:home' %}">
+        Upload another dataset
+    </a>
+</p>
+
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const dataElement = document.getElementById("csv-chart-data");
+
+    if (!dataElement || typeof Chart === "undefined") {
+        console.error("Chart.js or chart data is unavailable.");
+        return;
+    }
+
+    const chartData = JSON.parse(dataElement.textContent);
+
+    // Numeric distribution charts
+    chartData.numeric_histograms.forEach(function (item, index) {
+        const canvas = document.getElementById(
+            "numeric-chart-" + (index + 1)
+        );
+
+        if (!canvas) return;
+
+        new Chart(canvas, {
+            type: "bar",
+            data: {
+                labels: item.labels,
+                datasets: [{
+                    label: "Frequency",
+                    data: item.values,
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        display: false
+                    },
+                    title: {
+                        display: true,
+                        text: item.name + " distribution"
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        ticks: {
+                            precision: 0
+                        },
+                        title: {
+                            display: true,
+                            text: "Frequency"
+                        }
+                    },
+                    x: {
+                        title: {
+                            display: true,
+                            text: "Value range"
+                        }
+                    }
+                }
+            }
+        });
+    });
+
+    // Categorical frequency charts
+    chartData.categorical_charts.forEach(function (item, index) {
+        const canvas = document.getElementById(
+            "category-chart-" + (index + 1)
+        );
+
+        if (!canvas) return;
+
+        new Chart(canvas, {
+            type: "bar",
+            data: {
+                labels: item.labels,
+                datasets: [{
+                    label: "Frequency",
+                    data: item.values,
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        display: false
+                    },
+                    title: {
+                        display: true,
+                        text: item.name + " frequency"
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        ticks: {
+                            precision: 0
+                        }
+                    }
+                }
+            }
+        });
+    });
+});
+</script>
+
+
+{% endblock %}

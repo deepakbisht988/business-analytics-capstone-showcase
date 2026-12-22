@@ -26,7 +26,8 @@
 
             {% if user.is_authenticated %}
                 <span class="nav-user">
-                    Signed in as {{ user.username }}
+                    <a href="{% url 'csv_analyzer:home' %}">CSV Data Analyzer</a>
+                        Signed in as {{ user.username }}
                 </span>
 
 

@@ -14,3 +14,5 @@ media/
 .DS_Store
 Thumbs.db
 .vscode/
+
+django_portal_deployment/test_csv_files/
