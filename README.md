@@ -14,7 +14,7 @@ The project combines Python, SQL, statistical analysis, business intelligence to
 
 *Login credentials are private and are not shared publicly.*
 
-> The existing Django portal is live. The Universal CSV Data Analyzer is developed and tested locally and is pending its production deployment.
+> The Django portal and Universal CSV Data Analyzer are deployed and live. The CSV Analyzer is available to authenticated users.
 
 ## Project Modules
 
@@ -168,17 +168,21 @@ python manage.py test --verbosity 2
 
 ## Deployment
 
-The existing Django portal is hosted on Render:
+The Django analytics portal and Universal CSV Data Analyzer are deployed on Render:
 
-https://business-analytics-capstone-showcase.onrender.com/
+**Production Portal:** https://business-analytics-capstone-showcase.onrender.com/
+
+**Universal CSV Data Analyzer:** https://business-analytics-capstone-showcase.onrender.com/data-analyzer/
+
+The CSV Analyzer requires users to log in before uploading and analyzing datasets.
 
 The production database uses Neon PostgreSQL through the `NEON_DATABASE_URL` environment variable.
 
 The Django application uses Gunicorn and WhiteNoise for production serving and static files.
 
-Production environment configuration must be maintained in Render, not committed to the repository. The local SQLite option is for development and testing only.
+Production environment configuration is maintained in Render and is not committed to the repository. The local SQLite option is intended for development and testing only.
 
-The CSV Analyzer will become available on the live portal after its feature branch is reviewed, merged and deployed.
+The production deployment is connected to the GitHub `main` branch.
 
 ## Database and Integration Separation
 
@@ -189,6 +193,19 @@ The CSV Analyzer will become available on the live portal after its feature bran
 
 ## Project Status
 
-The Data Analytics capstone includes completed business analytics modules and a live Django portal.
+The Data Analytics capstone includes completed business analytics modules and a live Django analytics portal.
 
-The Universal CSV Data Analyzer has been implemented and its automated tests have passed locally. Production integration and live deployment verification remain pending.
+The Universal CSV Data Analyzer has been implemented, tested and successfully deployed to Render.
+
+Its production functionality has been verified, including:
+
+- Login-protected CSV uploads and session handling.
+- File validation and automatic data profiling.
+- User-controlled data cleaning.
+- Exploratory analysis, statistics and interactive charts.
+- Cleaned CSV and analysis report downloads.
+- Temporary file cleanup and user-specific upload access protection.
+
+The project uses Neon PostgreSQL for the production Django portal. Uploaded CSV datasets are processed separately in temporary storage and are not inserted into the existing business database.
+
+The Power BI, Python and Ollama integration remains a separate project component.
