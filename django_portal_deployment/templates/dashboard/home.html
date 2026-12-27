@@ -1,6 +1,7 @@
 
 {% extends "base.html" %}
 {% load humanize %}
+{% load static %}
 
 {% block title %}Business Intelligence Dashboard{% endblock %}
 
@@ -17,7 +18,7 @@
 
     <div class="dashboard-status">
         <span class="status-dot"></span>
-        Live MySQL Data
+        Live Database Data
     </div>
 </section>
 
@@ -216,6 +217,35 @@
     </p>
 </section>
 
+<!-- CAPSTONE DATASET DOWNLOAD -->
+
+<section class="content-card" style="margin-top: 24px;">
+    <h2>Capstone Dataset</h2>
+
+    <p>
+        Download the complete sample dataset used for this
+        Business Analytics Capstone Dashboard.
+    </p>
+
+    <p>
+        The dataset contains seven related CSV files with
+        95,573 records in total. All original table columns
+        have been preserved.
+    </p>
+
+    <p>
+        You can use these files with Excel, Python, MySQL,
+        Power BI, Tableau, and other analytics tools.
+    </p>
+
+    <a
+        href="{% static 'datasets/business_analytics_dataset.zip' %}"
+        class="btn-primary"
+        download="business_analytics_dataset.zip"
+    >
+        Download Capstone Dataset (ZIP)
+    </a>
+</section>
 
 <!-- PASS DATA SAFELY TO JAVASCRIPT -->
 

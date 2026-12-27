@@ -10,11 +10,18 @@ The project combines Python, SQL, statistical analysis, business intelligence to
 
 **Live Django Portal:** https://business-analytics-capstone-showcase.onrender.com/
 
-**Django Admin:** https://business-analytics-capstone-showcase.onrender.com/admin/
+**CSV Analyzer:** https://business-analytics-capstone-showcase.onrender.com/data-analyzer/
 
-*Login credentials are private and are not shared publicly.*
+### Public Demo Login
 
-> The Django portal and Universal CSV Data Analyzer are deployed and live. The CSV Analyzer is available to authenticated users.
+The following shared demo account is available to visitors:
+
+- **Username:** `admec_capstone`
+- **Password:** `AdmecDemo-2026!Portal`
+
+This is a standard user account, not a Django administrator or superuser account. Do not use it for private or sensitive information.
+
+> The Django portal and CSV Analyzer are deployed on Render. Login is required to access the protected analytics features.
 
 ## Project Modules
 
@@ -30,35 +37,44 @@ The project combines Python, SQL, statistical analysis, business intelligence to
 | MySQL | Relational database schema and analytical SQL queries |
 | Power BI AI Integration | Separate Python, Power BI and Ollama integration |
 
-## Universal CSV Data Analyzer
+## CSV Analyzer
 
-The CSV Analyzer is a general-purpose data analysis feature designed to work with datasets from different domains, including education, HR, sales, marketing and finance.
+The CSV Analyzer is a general-purpose data analysis feature designed to work with CSV datasets from different domains, including education, HR, sales, marketing and finance.
 
 ### Features
 
 - Login-protected CSV uploads.
 - File validation, encoding detection and delimiter detection.
-- Upload limits and malformed-file handling.
+- Maximum upload size of 10 MB.
+- Maximum dataset size of 100,000 rows and 200 columns.
 - Automatic dataset profiling and column-level statistics.
-- Missing-value and duplicate-row analysis.
-- User-controlled whitespace trimming and duplicate removal.
-- Original data preserved separately from cleaned output.
+- Automatic whitespace trimming.
+- Automatic removal of exact duplicate rows.
+- Missing-value and possible-outlier reporting.
 - Numeric descriptive statistics and categorical frequency analysis.
 - Pairwise Pearson correlation analysis.
-- Automatic interactive charts.
-- Downloadable cleaned CSV files.
-- Downloadable text analysis reports.
+- Interactive charts.
+- Downloadable analyzed CSV file named `analyzed_dataset.csv`.
+- Downloadable text analysis report.
 - Temporary upload storage and expired-file cleanup.
 - User-specific upload access protection.
+
+### Automatic cleaning behaviour
+
+Cleaning is performed automatically by the backend. Visitors do not select cleaning options.
+
+- Leading and trailing whitespace is trimmed.
+- Exact duplicate rows are removed.
+- Missing values are reported, not automatically filled.
+- Possible outliers are reported, not automatically removed.
+- The original uploaded file is preserved separately from the cleaned output.
 
 ### Data handling and limitations
 
 - Uploaded CSV data is not inserted into the existing business database.
-- Cleaning operations do not silently fill missing values or remove detected outliers.
-- The original uploaded data is preserved during analysis.
-- Maximum upload size: 10 MB.
-- Maximum dataset size: 100,000 rows and 200 columns.
-- Uploads use temporary server storage and expired files are cleaned up.
+- Uploads use temporary server storage.
+- Temporary files become eligible for cleanup after two hours; cleanup is triggered by subsequent requests, not a background scheduler.
+- Download your results before your login session expires.
 - Analysis results are exploratory and do not establish causation.
 
 ## Technologies
@@ -67,17 +83,32 @@ Python, Django, Pandas, NumPy (via Pandas), Jupyter Notebook, MySQL, PostgreSQL,
 
 ## Dataset
 
-The business analytics project uses synthetic business data covering:
+The business analytics capstone uses synthetic sample business data covering seven related tables:
 
-- 5,000 customers
-- 500 products
-- 100 employees
-- 10 regions
-- 20,000 orders
-- 49,963 order items
-- 20,000 payments
+| Table | Records |
+|---|---:|
+| Customers | 5,000 |
+| Products | 500 |
+| Employees | 100 |
+| Regions | 10 |
+| Orders | 20,000 |
+| Order Items | 49,963 |
+| Payments | 20,000 |
+| **Total** | **95,573** |
 
-The Universal CSV Data Analyzer is separate from this business dataset and can analyze other compatible CSV files.
+### Download the capstone dataset
+
+The complete dataset is available as a ZIP archive:
+
+`django_portal_deployment/static/datasets/business_analytics_dataset.zip`
+
+The archive contains seven CSV files and a README. All original table columns have been preserved.
+
+The dataset can be used with Excel, Python, MySQL, Power BI, Tableau and other analytics tools.
+
+The downloadable dataset is a separate sample-data asset. It does not modify or replace the original MySQL database or the production Django database.
+
+The CSV Analyzer is a separate general-purpose module and can analyze other compatible CSV files.
 
 ## Repository Structure
 
@@ -121,14 +152,15 @@ pip install -r requirements.txt
 For local SQLite development, set these variables in PowerShell:
 
 ```powershell
-$env:DJANGO_SECRET_KEY = python -c "import secrets; print(secrets.token_urlsafe(50))"
+$env:DJANGO_SECRET_KEY = (python -c "import secrets; print(secrets.token_urlsafe(50))")
 $env:DJANGO_DEBUG = "True"
 $env:DJANGO_DB_ENGINE = "sqlite"
 $env:NEON_DATABASE_URL = ""
 $env:DATABASE_URL = ""
+$env:DEMO_ACCOUNT_PASSWORD = "AdmecDemo-2026!Portal"
 ```
 
-These variables apply to the current PowerShell session. Use a persistent, private environment configuration for longer development sessions. Never commit real secrets or database credentials.
+The demo-account password variable is required when applying the demo-account migration. The public demo credentials are intentionally shared for showcase access. Never commit private production secrets or database credentials.
 
 ### 5. Apply migrations
 
@@ -193,19 +225,20 @@ The production deployment is connected to the GitHub `main` branch.
 
 ## Project Status
 
-The Data Analytics capstone includes completed business analytics modules and a live Django analytics portal.
+The Data Analytics capstone includes business analytics modules and a Django-based analytics portal.
 
-The Universal CSV Data Analyzer has been implemented, tested and successfully deployed to Render.
+The CSV Analyzer includes:
 
-Its production functionality has been verified, including:
-
-- Login-protected CSV uploads and session handling.
+- Login-protected CSV uploads.
 - File validation and automatic data profiling.
-- User-controlled data cleaning.
+- Automatic whitespace trimming and duplicate-row removal.
+- Missing-value and possible-outlier reporting.
 - Exploratory analysis, statistics and interactive charts.
-- Cleaned CSV and analysis report downloads.
+- Analyzed CSV and analysis report downloads.
 - Temporary file cleanup and user-specific upload access protection.
 
-The project uses Neon PostgreSQL for the production Django portal. Uploaded CSV datasets are processed separately in temporary storage and are not inserted into the existing business database.
+The dashboard includes a downloadable archive of the seven-table capstone sample dataset.
 
-The Power BI, Python and Ollama integration remains a separate project component.
+The production Django portal uses Neon PostgreSQL. CSV uploads are processed separately in temporary storage and are not inserted into the existing business database.
+
+Power BI, Python and Ollama integration remains a separate project component and is not embedded into Django.

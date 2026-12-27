@@ -1,11 +1,11 @@
 
 {% extends "base.html" %}
 
-{% block title %}Universal CSV Data Analyzer{% endblock %}
+{% block title %}CSV Analyzer{% endblock %}
 
 {% block content %}
 <section class="page-header">
-    <h1>Universal CSV Data Analyzer</h1>
+    <h1>CSV Analyzer</h1>
     <p>
         Upload and analyze datasets from sales, HR, education,
         marketing, finance, and other domains.
@@ -27,7 +27,7 @@
         {% csrf_token %}
 
         <p>
-            <label for="csv_file">Select CSV file</label>
+            <label for="csv_file">Select CSV file to analyze</label>
         </p>
 
         <input
@@ -42,7 +42,23 @@
             <small>Maximum file size: 10 MB</small>
         </p>
 
-        <button type="submit">Upload and Preview</button>
+        <button type="submit">Upload and Analyze</button>
     </form>
 </section>
+
+<section class="dashboard-card">
+    <h2>Visitor Tips and Guidance</h2>
+
+    <ul>
+        <li>Upload a valid CSV file with one header row.</li>
+        <li>Maximum file size is 10 MB.</li>
+        <li>Avoid blank or duplicate column names.</li>
+        <li>Whitespace is trimmed and exact duplicate rows are removed automatically.</li>
+        <li>Missing values and possible outliers are reported for your review.</li>
+        <li>Your original uploaded file is never modified.</li>
+        <li>Download your analyzed dataset and report before your session expires.</li>
+        <li>Temporary uploads are eligible for cleanup after two hours. Cleanup runs during subsequent requests.</li>
+    </ul>
+</section>
+
 {% endblock %}

@@ -337,7 +337,7 @@ class DownloadAndSessionTests(CSVAnalyzerTestBase):
         self.assertEqual(response.status_code, 200)
         self.assertIn("END OF REPORT", response.content.decode("utf-8"))
 
-    def test_cleaning_options_are_used_for_download(self):
+    def test_cleaning_is_automatic_for_download(self):
         self.client.post(
             reverse("csv_analyzer:upload"),
             {
@@ -347,20 +347,20 @@ class DownloadAndSessionTests(CSVAnalyzerTestBase):
             },
         )
 
-        self.client.post(
-            reverse("csv_analyzer:update_cleaning_options"),
-            {
-                "trim_whitespace": "on",
-            },
-        )
-
         response = self.client.get(
             reverse("csv_analyzer:download_cleaned_csv")
         )
 
+        self.assertEqual(response.status_code, 200)
+        self.assertIn("text/csv", response["Content-Type"])
+        self.assertIn(
+            'filename="analyzed_dataset.csv"',
+            response["Content-Disposition"],
+        )
+
         dataframe = pd.read_csv(BytesIO(response.content))
 
-        self.assertEqual(len(dataframe), 3)
+        self.assertEqual(len(dataframe), 2)
         self.assertEqual(dataframe.iloc[0]["Name"], "Aarav")
 
     def test_user_cannot_access_another_users_upload(self):
