@@ -878,3 +878,93 @@ The implementation and authentication stages have been completed, and the consol
 **Project:** AI-Powered Business Intelligence and Customer Analytics Platform  
 **Phase:** 11 — Django BI Portal  
 **Status:** Implementation and authentication completed; consolidated documentation prepared.
+
+---
+
+## Current Deployment and Teacher Feedback Updates
+
+**Last updated:** December 2026
+
+This section documents the current showcase implementation. Earlier sections describe the original Phase 11 development architecture and should be read as historical project documentation.
+
+### Current hosting architecture
+
+- The Django portal is hosted on Render.
+- The production Django database is Neon PostgreSQL.
+- Gunicorn serves the Django application.
+- WhiteNoise serves collected static files.
+- Production configuration is maintained through Render environment variables.
+- The original MySQL business database remains separate and is not modified by the CSV Analyzer.
+- Power BI, Python and Ollama integration remains a separate project component.
+
+**Production portal:** https://business-analytics-capstone-showcase.onrender.com/
+
+**CSV Analyzer:** https://business-analytics-capstone-showcase.onrender.com/data-analyzer/
+
+### Public demo account
+
+The showcase provides a shared standard-user account:
+
+- Username: `admec_capstone`
+- Password: `AdmecDemo-2026!Portal`
+- Account type: Normal authenticated user
+- Staff access: Disabled
+- Superuser access: Disabled
+
+The account is created or updated through the `accounts.0001_create_demo_account` data migration. The migration reads its password from the `DEMO_ACCOUNT_PASSWORD` environment variable. Configure this variable before applying migrations in a new environment.
+
+The demo account is intended for public showcase access. Do not use it for private or sensitive information.
+
+### CSV Analyzer updates
+
+The CSV Analyzer is a login-protected, general-purpose CSV analysis module.
+
+Its current functionality includes:
+
+- CSV file validation and upload.
+- Encoding and delimiter detection.
+- Dataset profiling and descriptive statistics.
+- Automatic whitespace trimming.
+- Automatic removal of exact duplicate rows.
+- Missing-value and possible-outlier reporting.
+- Numeric and categorical exploratory analysis.
+- Interactive charts.
+- Download of the analyzed CSV as `analyzed_dataset.csv`.
+- Downloadable text analysis reports.
+
+Cleaning is performed automatically by the backend. Missing values are not automatically imputed, and possible outliers are not automatically removed. The original uploaded file is preserved separately from the analyzed output.
+
+Upload limits are 10 MB, 100,000 rows and 200 columns. Temporary uploads are eligible for cleanup after two hours; cleanup is triggered by subsequent requests rather than a background scheduler. Users should download their results before their session expires.
+
+### Capstone dataset download
+
+The dashboard provides a downloadable sample dataset archive:
+
+`django_portal_deployment/static/datasets/business_analytics_dataset.zip`
+
+The archive contains seven related CSV files with 95,573 records in total:
+
+- Customers: 5,000
+- Products: 500
+- Employees: 100
+- Regions: 10
+- Orders: 20,000
+- Order items: 49,963
+- Payments: 20,000
+
+All original table columns are retained in the downloadable sample dataset. The archive is a separate project asset and does not replace or modify the original MySQL database or the production Django database.
+
+### Production environment configuration
+
+The Render service uses environment variables for configuration, including:
+
+- `DJANGO_SECRET_KEY`
+- `DJANGO_DEBUG`
+- `DJANGO_ALLOWED_HOSTS`
+- `CSRF_TRUSTED_ORIGINS`
+- `NEON_DATABASE_URL`
+- `DEMO_ACCOUNT_PASSWORD`
+
+Actual secret keys and database connection strings must remain private and must never be committed to the repository.
+
+The production build command applies Django migrations. The demo-account password variable must be configured in Render before a deployment that applies the demo-account migration.

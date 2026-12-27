@@ -16,3 +16,8 @@ Thumbs.db
 .vscode/
 
 django_portal_deployment/test_csv_files/
+
+# Local dataset exports (dashboard ZIP is tracked separately)
+/mysql/business_analytics_dataset/
+/mysql/business_analytics_dataset_release/
+/mysql/business_analytics_dataset.zip

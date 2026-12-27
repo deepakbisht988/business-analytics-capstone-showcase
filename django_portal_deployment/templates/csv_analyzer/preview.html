@@ -27,7 +27,7 @@
 
     <p>
         <a href="{% url 'csv_analyzer:download_cleaned_csv' %}">
-            Download Cleaned CSV
+            Download Analyzed Dataset
         </a>
     </p>
 
@@ -104,51 +104,6 @@
     </div>
 </section>
 
-
-<section class="dashboard-card">
-    <h2>Choose Cleaning Options</h2>
-
-    <p>
-        Select the cleaning actions you want applied to your
-        downloaded CSV. Your original uploaded file remains unchanged.
-    </p>
-
-    <form
-        method="post"
-        action="{% url 'csv_analyzer:update_cleaning_options' %}"
-    >
-        {% csrf_token %}
-
-        <p>
-            <label>
-                <input
-                    type="checkbox"
-                    name="trim_whitespace"
-                    {% if trim_whitespace %}checked{% endif %}
-                >
-                Trim leading and trailing whitespace
-            </label>
-        </p>
-
-        <p>
-            <label>
-                <input
-                    type="checkbox"
-                    name="remove_duplicates"
-                    {% if remove_duplicates %}checked{% endif %}
-                >
-                Remove exact duplicate rows
-            </label>
-        </p>
-
-        <button type="submit">Apply Cleaning Options</button>
-    </form>
-
-    <p>
-        Missing values and possible outliers are only reported.
-        They are not automatically changed or removed.
-    </p>
-</section>
 
 
 <section class="dashboard-card">

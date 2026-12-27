@@ -160,21 +160,6 @@ def _clean_dataset(
 
 
 
-def _get_cleaning_options(request):
-    """Get the user's cleaning preferences from the session."""
-
-    return {
-        "trim_whitespace": request.session.get(
-            "csv_analyzer_trim_whitespace",
-            True,
-        ),
-        "remove_duplicates": request.session.get(
-            "csv_analyzer_remove_duplicates",
-            True,
-        ),
-    }
-
-
 
 def _get_upload_path(user, upload_id):
     """Build a safe, user-specific temporary file path."""
@@ -425,26 +410,6 @@ def upload(request):
     return redirect("csv_analyzer:preview")
 
 
-@login_required
-@require_POST
-def update_cleaning_options(request):
-    _cleanup_expired_uploads()
-
-    upload_id = request.session.get("csv_analyzer_upload_id")
-    upload_path = _get_upload_path(request.user, upload_id)
-
-    if not upload_path or not upload_path.is_file():
-        return redirect("csv_analyzer:home")
-
-    request.session["csv_analyzer_trim_whitespace"] = (
-        request.POST.get("trim_whitespace") == "on"
-    )
-
-    request.session["csv_analyzer_remove_duplicates"] = (
-        request.POST.get("remove_duplicates") == "on"
-    )
-
-    return redirect("csv_analyzer:preview")
 
 
 @login_required
@@ -535,16 +500,9 @@ def preview(request):
         if total_cells else 0
     )
 
-    cleaning_options = _get_cleaning_options(request)
-
     cleaned_dataframe, cleaning_report, trimmed_cells, removed_duplicates = (
-        _clean_dataset(
-            dataframe,
-            trim_whitespace=cleaning_options["trim_whitespace"],
-            remove_duplicates=cleaning_options["remove_duplicates"]
-        )
+    _clean_dataset(dataframe)
     )
-
     # -----------------------------------------
     # Exploratory Data Analysis (EDA)
     # -----------------------------------------
@@ -768,8 +726,6 @@ def preview(request):
         "correlation_pairs": correlation_pairs,
         "analysis_column_count": len(analysis_columns),
         "chart_data": chart_data,
-        "trim_whitespace": cleaning_options["trim_whitespace"],
-        "remove_duplicates": cleaning_options["remove_duplicates"],
     }
 
 
@@ -792,33 +748,20 @@ def download_cleaned_csv(request):
     try:
         dataframe, encoding = _read_csv(upload_path.read_bytes())
 
-        cleaning_options = _get_cleaning_options(request)
-
-        cleaned_dataframe, cleaning_report, _, _ = _clean_dataset(
-            dataframe,
-            trim_whitespace=cleaning_options["trim_whitespace"],
-            remove_duplicates=cleaning_options["remove_duplicates"]
-        )
+        cleaned_dataframe, cleaning_report, _, _ = _clean_dataset(dataframe)
 
         csv_content = cleaned_dataframe.to_csv(
             index=False,
             encoding="utf-8-sig",
         )
 
-        filename = get_valid_filename(
-            request.session.get(
-                "csv_analyzer_filename",
-                "dataset.csv",
-            )
-        )
-
         response = HttpResponse(
-            csv_content.encode("utf-8-sig"),
-            content_type="text/csv; charset=utf-8",
+        csv_content.encode("utf-8-sig"),
+        content_type="text/csv; charset=utf-8",
         )
 
         response["Content-Disposition"] = (
-            f'attachment; filename="cleaned_{filename}"'
+        'attachment; filename="analyzed_dataset.csv"'
         )
 
         return response
@@ -847,14 +790,8 @@ def download_analysis_report(request):
     try:
         dataframe, encoding = _read_csv(upload_path.read_bytes())
 
-        cleaning_options = _get_cleaning_options(request)
-
         cleaned_dataframe, cleaning_report, trimmed_cells, removed_duplicates = (
-            _clean_dataset(
-                dataframe,
-                trim_whitespace=cleaning_options["trim_whitespace"],
-                remove_duplicates=cleaning_options["remove_duplicates"]
-            )
+            _clean_dataset(dataframe)
         )
 
         report = []
@@ -889,8 +826,8 @@ def download_analysis_report(request):
         report.append(f"Rows after cleaning: {len(cleaned_dataframe)}")
         report.append(f"Whitespace values cleaned: {trimmed_cells}")
         report.append(f"Duplicate rows removed: {removed_duplicates}")
-        report.append(f"Whitespace trimming selected: {cleaning_options['trim_whitespace']}")
-        report.append(f"Duplicate removal selected: {cleaning_options['remove_duplicates']}")
+        report.append("Whitespace trimming: Automatically applied")
+        report.append("Duplicate removal: Automatically applied")
         report.append("")
 
         for item in cleaning_report:
